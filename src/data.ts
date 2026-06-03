@@ -221,6 +221,14 @@ export const EDUCATION_HISTORY: EducationItem[] = [
   },
   {
     id: 'edu-2',
+    degree: 'Diploma in Graphic Design',
+    institution: 'Branzone School',
+    location: 'Erode, Tamil Nadu, India',
+    period: 'Professional Certification',
+    details: 'Mastery over industrial design rules, typography pairing, professional graphics composition, brand assets architecture, and advanced vector artwork systems.'
+  },
+  {
+    id: 'edu-3',
     degree: 'Higher Secondary Education',
     institution: 'T.H.S.S Higher Secondary School',
     location: 'Porayar, India',

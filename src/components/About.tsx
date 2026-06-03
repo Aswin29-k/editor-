@@ -150,7 +150,7 @@ export default function About() {
               id="diploma-credentials-badge"
             >
               <Sparkles className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
-              <span>Diploma Certified Graphic Designer</span>
+              <span>Diploma in Graphic Design — Branzone, Erode</span>
             </motion.div>
           </div>
           <div className="max-w-md">
@@ -230,7 +230,7 @@ export default function About() {
             <div className="pt-4 border-t border-zinc-900/80 grid grid-cols-2 gap-4">
               <div className="flex items-center space-x-2 text-zinc-300 text-xs">
                 <CheckCircle className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                <span>Diploma Certified Graphic Designer</span>
+                <span>Branzone School Certified</span>
               </div>
               <div className="flex items-center space-x-2 text-zinc-300 text-xs text-left">
                 <CheckCircle className="w-4 h-4 text-emerald-400 flex-shrink-0" />

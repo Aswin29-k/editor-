@@ -5,7 +5,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Play, ChevronRight, Eye, Heart, Share2, Layers, Search, Film, ExternalLink, X } from 'lucide-react';
+import { Play, ChevronRight, Eye, Heart, Share2, Layers, Search, Film, ExternalLink, X, Folder, HardDrive } from 'lucide-react';
 import { PORTFOLIO_PROJECTS } from '../data';
 import { Project } from '../types';
 
@@ -34,16 +34,28 @@ export default function Portfolio() {
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-8">
           <div>
-            <span className="font-mono text-xs text-blue-400 uppercase tracking-widest block mb-1">
-              CURATED ARCHIVE
-            </span>
+            <div className="flex items-center gap-2 mb-2">
+              <span className="font-mono text-xs text-blue-400 uppercase tracking-widest">
+                CURATED ARCHIVE
+              </span>
+              <span className="h-1 w-1 bg-zinc-700 rounded-full" />
+              <a 
+                href="https://drive.google.com/drive/folders/1BW4dVHyOWu7K93sTLSASsQNdD1jj7yxh?usp=sharing" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="font-mono text-2xs text-amber-400 hover:text-amber-300 transition-colors flex items-center gap-1 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20"
+              >
+                <Folder className="w-3 h-3" />
+                <span>Full Cloud Drive Active ↗</span>
+              </a>
+            </div>
             <h2 className="text-3xl md:text-5xl font-sans font-bold tracking-tight text-white">
               Sought-after Works
             </h2>
-            <p className="text-zinc-400 font-sans text-sm mt-1 max-w-sm">
-              Click on any project to load case details, operational toolkits, and project layouts.
+            <p className="text-zinc-400 font-sans text-sm mt-2 max-w-xl">
+              Focusing on high-fidelity designs, speed, and real metrics. Click on any project below to load metadata, or open the big master collection folders directly on Google Drive.
             </p>
           </div>
 
@@ -147,6 +159,59 @@ export default function Portfolio() {
               </motion.div>
             ))}
           </AnimatePresence>
+        </motion.div>
+
+        {/* Huge Call to Action: Massive GDrive Link requested by user */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mt-16 p-8 md:p-12 rounded-3xl relative overflow-hidden bg-zinc-950 border-2 border-dashed border-blue-500/30 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-8"
+          id="google-drive-portfolio-banner"
+        >
+          {/* Ambient lighting spheres */}
+          <div className="absolute -top-12 -right-12 w-96 h-96 bg-blue-500/10 rounded-full blur-[120px] pointer-events-none" />
+          <div className="absolute -bottom-12 -left-12 w-96 h-96 bg-indigo-500/5 rounded-full blur-[120px] pointer-events-none" />
+          
+          <div className="relative z-10 max-w-2xl text-center lg:text-left">
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/10 border border-amber-500/20 text-amber-300 text-2xs font-mono uppercase tracking-wider rounded-lg mb-4 shadow-sm animate-pulse">
+              <HardDrive className="w-3.5 h-3.5 text-amber-400" />
+              <span>LIVE CLOUD ARCHIVE</span>
+            </div>
+            <h3 className="text-3xl md:text-5xl font-sans font-bold tracking-tight text-white leading-tight mb-4">
+              Explore the <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-450 via-indigo-450 to-amber-350">Complete Master Portfolio</span>
+            </h3>
+            <p className="text-base font-sans text-zinc-300 leading-relaxed max-w-xl">
+              Get direct raw access to high-resolution original designs, raw 4K YouTube video exports, layered Photoshop/After Effects design templates, and high-fidelity camera captures directly inside my personal Google Drive.
+            </p>
+            <div className="flex flex-wrap gap-x-6 gap-y-2 mt-6 justify-center lg:justify-start text-xs font-mono text-zinc-400">
+              <span className="flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full" />
+                Raw Asset Directories
+              </span>
+              <span>•</span>
+              <span>Layered Templates Included</span>
+              <span>•</span>
+              <span>Instant Download Enabled</span>
+            </div>
+          </div>
+
+          <div className="relative z-10 flex-shrink-0 w-full lg:w-auto">
+            <motion.a
+              href="https://drive.google.com/drive/folders/1BW4dVHyOWu7K93sTLSASsQNdD1jj7yxh?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.98 }}
+              className="w-full lg:w-auto inline-flex items-center justify-center gap-3 px-8 py-5 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-amber-500 hover:from-blue-500 hover:to-amber-400 text-white font-sans text-sm font-bold tracking-wider uppercase shadow-2xl shadow-blue-500/35 transition-all duration-300"
+              id="google-drive-main-cta"
+            >
+              <Folder className="w-5 h-5 text-white" />
+              <span>Open Google Drive Folder</span>
+              <ExternalLink className="w-4 h-4 text-white/50" />
+            </motion.a>
+          </div>
         </motion.div>
 
         {/* Modal Case study Overlay */}
